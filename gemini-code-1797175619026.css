@@ -1,0 +1,203 @@
+:root {
+  --bg-primary: #020617;
+  --bg-secondary: #0b1120;
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-emerald: #22c55e;
+  --accent-emerald-hover: #16a34a;
+  --border-subtle: rgba(226, 232, 240, 0.12);
+}
+
+/* Base e Container */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* Evita que o header fixo cubra o título das seções */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+/* 1. Correção do Cabeçalho e Sobreposição do Logotipo */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: rgba(2, 6, 23, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem; /* Garante distância mínima entre logotipo e o link "Início" */
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Impede que o logotipo seja esmagado pelo menu */
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-title {
+  color: var(--text-primary);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* 2. Links em Linha Única (Sem Quebra de Texto) */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  white-space: nowrap; /* Mantém "Áreas de Atuação", "Onde Atuamos" e "O Escritório" em 1 linha */
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-emerald);
+}
+
+.nav-links .nav-cta {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent-emerald);
+  border-radius: 6px;
+  color: var(--accent-emerald);
+}
+
+.nav-links .nav-cta:hover {
+  background-color: var(--accent-emerald);
+  color: var(--bg-primary);
+}
+
+/* Botão Mobile (oculto no desktop) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+}
+
+/* 3. Respiro entre o Texto da Abertura, Rodapé e o Botão Flutuante */
+.hero {
+  background-color: var(--bg-secondary);
+  padding: 5.5rem 0 6.5rem; /* Espaço extra inferior evita contato com o botão flutuante */
+}
+
+footer {
+  padding-bottom: 5.5rem; /* Evita que o botão cubra o CNPJ/OAB no fim da rolagem */
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding: 0.8rem 1.25rem;
+  background-color: var(--accent-emerald);
+  color: var(--bg-primary);
+  font-size: 0.925rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: var(--accent-emerald-hover);
+  transform: translateY(-2px);
+}
+
+/* Responsividade para Tablets e Celulares (abaixo de 960px) */
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero {
+    padding: 4rem 0 6.5rem;
+  }
+
+  .whatsapp-float {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.875rem;
+  }
+}
